@@ -1,0 +1,230 @@
+import CL from '@/components/mdx/CL';
+
+<CL.Items date="2025-01-30">
+
+  <CL.Item>
+    
+    ## GraphQL Query Optimization
+
+    <CL.ItemTags>
+      <CL.ItemTag>graphql</CL.ItemTag>
+      <CL.ItemTag>backend</CL.ItemTag>
+      <CL.ItemTag>performance</CL.ItemTag>
+    </CL.ItemTags>
+
+    Use DataLoader to batch and cache database requests in GraphQL resolvers to avoid N+1 query problems.
+
+    ```js
+    const DataLoader = require('dataloader');
+
+    const userLoader = new DataLoader(async (userIds) => {
+      const users = await User.findAll({ where: { id: userIds } });
+      return userIds.map(id => users.find(user => user.id === id));
+    });
+
+    // In resolver
+    user: (parent) => userLoader.load(parent.userId)
+    ```
+
+    This reduces multiple database calls to a single batched query.
+
+  </CL.Item>
+
+  <CL.Item>
+    
+    ## Redis Caching Strategy
+
+    <CL.ItemTags>
+      <CL.ItemTag>redis</CL.ItemTag>
+      <CL.ItemTag>backend</CL.ItemTag>
+      <CL.ItemTag>caching</CL.ItemTag>
+    </CL.ItemTags>
+
+    Implement cache-aside pattern with Redis for frequently accessed data:
+
+    ```js
+    async function getUser(userId) {
+      // Try cache first
+      const cached = await redis.get(`user:${userId}`);
+      if (cached) return JSON.parse(cached);
+
+      // Fetch from database
+      const user = await db.users.findById(userId);
+      
+      // Store in cache with TTL
+      await redis.setex(`user:${userId}`, 3600, JSON.stringify(user));
+      
+      return user;
+    }
+    ```
+
+    Set appropriate TTL (Time To Live) based on data freshness requirements.
+
+  </CL.Item>
+
+</CL.Items>
+
+<CL.Items date="2025-01-29">
+
+  <CL.Item>
+    
+    ## Tailwind CSS !important modifier
+
+    <CL.ItemTags>
+      <CL.ItemTag>tailwindcss</CL.ItemTag>
+      <CL.ItemTag>css</CL.ItemTag>
+    </CL.ItemTags>
+
+    Make any utility important by adding a `!` character to the beginning:
+
+    ```html
+    <p class="font-bold !font-medium">
+      This will be medium even though bold comes later in the CSS.
+    </p>
+    ```
+
+    [Official Docs](https://tailwindcss.com/docs/configuration#important-modifier)
+
+  </CL.Item>
+
+</CL.Items>
+
+<CL.Items date="2025-01-18">
+
+  <CL.Item>
+    
+    ## Nested backdrop-filter
+
+    <CL.ItemTags>
+      <CL.ItemTag>css</CL.ItemTag>
+    </CL.ItemTags>
+
+    Backdrop filter won't work if parent has backdrop-filter effect.
+
+    [issue](https://bugs.chromium.org/p/chromium/issues/detail?id=993644) &mdash; [workaround](https://stackoverflow.com/questions/60997948/backdrop-filter-not-working-for-nested-elements-in-chrome)
+
+  </CL.Item>
+
+</CL.Items>
+
+<CL.Items date="2025-01-17">
+
+  <CL.Item>
+
+    ## Pre overflow: scroll inside flex
+
+    <CL.ItemTags>
+      <CL.ItemTag>css</CL.ItemTag>
+      <CL.ItemTag>pre</CL.ItemTag>
+      <CL.ItemTag>flex</CL.ItemTag>
+    </CL.ItemTags>
+
+    When `overflow-x: scroll` on `pre` element doesn't work and parent scrolls instead?
+
+    The parent might be using `display: flex`. If so, add `min-width: 0` to the parent.
+
+    [Credit](https://weblog.west-wind.com/posts/2016/feb/15/flexbox-containers-pre-tags-and-managing-overflow)
+
+  </CL.Item>
+
+  <CL.Item>
+
+    ## Import MDX file as component
+
+    <CL.ItemTags>
+      <CL.ItemTag>react</CL.ItemTag>
+      <CL.ItemTag>mdx</CL.ItemTag>
+    </CL.ItemTags>
+
+    Import MDX files in components like regular components:
+
+    ```ts {copy:false} {footer:false}
+    import Contents from '@/mdx/Contents.mdx';
+
+    // Usage
+    <Contents />
+    ```
+
+    It's in the [official docs](https://mdxjs.com/docs/using-mdx/#mdx-content).
+
+  </CL.Item>
+
+  <CL.Item>
+
+    ## :not() pseudo-class
+
+    <CL.ItemTags>
+      <CL.ItemTag>css</CL.ItemTag>
+      <CL.ItemTag>selector</CL.ItemTag>
+    </CL.ItemTags>
+
+    Using `:not()` can be tricky. Wrong usage might not give expected results.
+
+    Example: styling inline `code` that's not a child of `pre` or `.code-block`:
+
+    <CL.DnD>
+      <CL.Dont>
+        ```css {copy:false} {footer:false}
+        :not(pre), :not(.code-block) {
+          > code {
+            background-color: 'red';
+          }
+        }
+        ```
+      </CL.Dont>
+      <CL.Do>
+        ```css {copy:false} {footer:false}
+        :not(pre, .code-block) {
+          > code {
+            background-color: 'red';
+          }
+        }
+        ```
+      </CL.Do>
+    </CL.DnD>
+
+  </CL.Item>
+
+</CL.Items>
+
+<CL.Items date="2025-01-16">
+
+  <CL.Item>
+
+    ## Turborepo dependsOn
+
+    <CL.ItemTags>
+      <CL.ItemTag>turborepo</CL.ItemTag>
+      <CL.ItemTag>monorepo</CL.ItemTag>
+    </CL.ItemTags>
+
+    ```json {copy:false} {footer:false}
+    "build": {
+      "dependsOn": ["^lint", "test"]
+    },
+    ```
+
+    `dependsOn` with ^ indicates tasks from other packages, without ^ means tasks from the same package.
+
+    Example: app A must run `lint` tasks in all dependency packages before building, and also run its own `test` task.
+
+  </CL.Item>
+
+</CL.Items>
+
+<CL.Items date="2025-01-15">
+
+  <CL.Item>
+    
+    ## e.target.valueAsNumber
+
+    <CL.ItemTags>
+      <CL.ItemTag>html</CL.ItemTag>
+      <CL.ItemTag>js</CL.ItemTag>
+    </CL.ItemTags>
+
+    Use `e.target.valueAsNumber` to automatically return input value as number. No need for `parseInt(e.target.value)`.
+
+  </CL.Item>
+
+</CL.Items>
