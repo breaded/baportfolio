@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { toast } from 'react-hot-toast';
 
 import Toast from '@/components/Toast';
@@ -20,17 +20,21 @@ function Shortcuts() {
   const { isQuickAccessOpen, setQuickAccessOpen } = useGlobal();
   const { focusMode, setFocusMode } = useFocusMode();
 
-  useShortcut('KeyD', () => {
+  const handleThemeToggle = useCallback(() => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
-  });
+  }, [theme, setTheme]);
 
-  useShortcut('KeyQ', () => {
+  const handleQuickAccessToggle = useCallback(() => {
     setQuickAccessOpen(!isQuickAccessOpen);
-  });
+  }, [isQuickAccessOpen, setQuickAccessOpen]);
 
-  useShortcut('KeyF', () => {
+  const handleFocusModeToggle = useCallback(() => {
     setFocusMode(!focusMode);
-  });
+  }, [focusMode, setFocusMode]);
+
+  useShortcut('KeyD', handleThemeToggle);
+  useShortcut('KeyQ', handleQuickAccessToggle);
+  useShortcut('KeyF', handleFocusModeToggle);
 
   useEffect(() => {
     if (toastRef.current) {
